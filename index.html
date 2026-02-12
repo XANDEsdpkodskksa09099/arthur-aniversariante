@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversário Arthur</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            text-align: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        header h2 {
+            color: white;
+            font-size: 26px;
+        }
+
+        section {
+            padding: 30px 15px;
+        }
+
+        .button-confete {
+            margin-bottom: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .button-confete:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .text {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .parabens,
+        .obrigado {
+            margin-top: 20px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .textParabens,
+        .thanks {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px auto;
+            max-width: 700px;
+            font-size: 16px;
+        }
+
+
+        @media(max-width:768px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 340px;
+            }
+
+            .textParabens,
+            .thanks {
+                width: 95%;
+            }
+        }
+
+        @media(max-width:400px) {
+            header h2 {
+                font-size: 18px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Aniversário Arthur!!</h2>
+    </header>
+
+    <section>
+
+        <button class="button-confete">Clique 🎉</button>
+
+        <h1>Aniversário do Arthur</h1>
+
+        <div class="container"data-animate>
+            <div class="card"data-animate>
+                <p class="text"data-animate>
+                    Arthur, hoje é o teu dia, mas quem ganha presente é todo mundo que tem você por perto. Sua amizade
+                    faz diferença de verdade. Que esse novo ano venha com conquistas, alegria e tudo aquilo que você
+                    merece.
+                </p>
+            </div>
+
+            <div class="card"data-animate>
+                <p class="text" data-animate>
+                    Mais um ano de vida, mais histórias para contar e mais vitórias para conquistar. Que essa nova fase
+                    seja marcada por evolução, aprendizados e momentos inesquecíveis.
+                </p>
+            </div>
+
+            <div class="card data-animate">
+                <p class="text data-animate">
+                    Feliz aniversário, Arthur! Que você continue sendo essa pessoa determinada, engraçada e parceira.
+                    Que seus sonhos cresçam junto com você e que nada te impeça de alcançar o que deseja.
+                </p>
+            </div>
+        </div>
+
+        <h2 class="parabens">Parabéns Arthur</h2>
+        <p class="textParabens" data-animate>
+            Arthur, eu desejo que você tenha saúde, força e coragem para enfrentar qualquer desafio. Que cada
+            dificuldade sirva para te deixar mais forte e cada conquista te lembre do seu valor. Você tem potencial para
+            ir muito longe, então nunca duvide disso.
+        </p>
+
+        <h2 class="obrigado">Obrigado Arthur</h2>
+        <p class="thanks" data-animate>
+            Obrigado por ser um amigo verdadeiro. Obrigado pelas conversas, pelas risadas e por estar presente. Sua
+            amizade é importante para mim, e eu valorizo muito isso. Que nossa parceria continue firme por muitos anos.
+        </p>
+        <h3>ass: ale</h3>
+    </section>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        const botao = document.querySelector(".button-confete");
+        gsap.registerPlugin(ScrollTrigger);
+
+        const isMobile = window.innerWidth <= 768;
+
+        gsap.utils.toArray("[data-animate]").forEach((element) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 92%",
+                    toggleActions: "play none none none"
+                },
+                y: isMobile ? 25 : 70,
+                opacity: 0,
+                duration: isMobile ? 0.6 : 1,
+                ease: "power3.out"
+            });
+
+        });
+
+
+        botao.addEventListener("click", () => {
+            soltarConfeteLados();
+            repetirFogos();
+            mostrarMensagem();
+        });
+
+        function soltarConfeteLados() {
+            const colors = ["#ff4d6d", "#ffbe0b", "#3a86ff", "#8338ec", "#06d6a0"];
+            const quantidade = window.innerWidth < 500 ? 40 : 80;
+
+            for (let i = 0; i < quantidade; i++) {
+                const confete = document.createElement("div");
+                document.body.appendChild(confete);
+
+                confete.style.position = "fixed";
+                confete.style.width = "8px";
+                confete.style.height = "8px";
+                confete.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confete.style.top = "-20px";
+                confete.style.left = (i % 2 === 0) ? "0px" : "100vw";
+                confete.style.pointerEvents = "none";
+                confete.style.zIndex = "9999";
+
+                gsap.to(confete, {
+                    x: (i % 2 === 0) ? Math.random() * 300 : -Math.random() * 300,
+                    y: window.innerHeight + 100,
+                    rotation: Math.random() * 720,
+                    duration: 3 + Math.random(),
+                    ease: "power1.out",
+                    onComplete: () => confete.remove()
+                });
+            }
+        }
+
+        function repetirFogos() {
+            let repeticoes = 0;
+            const intervalo = setInterval(() => {
+                soltarFogos();
+                repeticoes++;
+                if (repeticoes >= 6) clearInterval(intervalo);
+            }, 700);
+        }
+
+        function soltarFogos() {
+            const colors = ["#ff4d6d", "#ffbe0b", "#3a86ff", "#ffffff", "#ffd166"];
+            const particulas = window.innerWidth < 500 ? 25 : 40;
+
+            const centerX = Math.random() * window.innerWidth;
+            const centerY = Math.random() * (window.innerHeight / 2);
+
+            for (let i = 0; i < particulas; i++) {
+                const p = document.createElement("div");
+                document.body.appendChild(p);
+
+                p.style.position = "fixed";
+                p.style.width = "6px";
+                p.style.height = "6px";
+                p.style.borderRadius = "50%";
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.left = centerX + "px";
+                p.style.top = centerY + "px";
+                p.style.pointerEvents = "none";
+                p.style.zIndex = "9999";
+
+                const angle = (Math.PI * 2 * i) / particulas;
+                const distance = 100 + Math.random() * 60;
+
+                gsap.to(p, {
+                    x: Math.cos(angle) * distance,
+                    y: Math.sin(angle) * distance,
+                    opacity: 0,
+                    duration: 1.5,
+                    ease: "power2.out",
+                    onComplete: () => p.remove()
+                });
+            }
+        }
+
+        function mostrarMensagem() {
+            const mensagem = document.createElement("div");
+            mensagem.innerText = "muito obrigado arthur";
+
+            mensagem.style.position = "fixed";
+            mensagem.style.top = "50%";
+            mensagem.style.left = "50%";
+            mensagem.style.transform = "translate(-50%,-50%)";
+            mensagem.style.fontSize = window.innerWidth < 500 ? "22px" : "40px";
+            mensagem.style.fontWeight = "bold";
+            mensagem.style.color = "white";
+            mensagem.style.padding = "20px 40px";
+            mensagem.style.background = "rgba(0,0,0,0.6)";
+            mensagem.style.borderRadius = "20px";
+            mensagem.style.zIndex = "10000";
+            mensagem.style.opacity = "0";
+
+            document.body.appendChild(mensagem);
+
+            gsap.to(mensagem, {
+                opacity: 1,
+                scale: 1.1,
+                duration: .6,
+                ease: "back.out(1.7)"
+            });
+
+            setTimeout(() => {
+                gsap.to(mensagem, {
+                    opacity: 0,
+                    duration: .5,
+                    onComplete: () => mensagem.remove()
+                });
+            }, 4000);
+        }
+    </script>
+
+</body>
+
+</html>
